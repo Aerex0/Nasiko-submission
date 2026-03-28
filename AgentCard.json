@@ -1,0 +1,58 @@
+{
+  "protocolVersion": "0.2.9",
+  "name": "DocuSwarm Financial QA",
+  "description": "Multi-agent question answering system for analyzing Amazon 10-K annual reports. Uses LangGraph orchestration with specialized agents for information retrieval, table extraction, calculations, web search, and answer synthesis.",
+  "url": "http://localhost:5000/",
+  "preferredTransport": "JSONRPC",
+  "provider": {
+    "organization": "DocuSwarm Team",
+    "url": "https://github.com/docuswarm/nasiko-submission"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "chat_agent": true
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "financial_qa",
+      "name": "Financial Question Answering",
+      "description": "Answer questions about Amazon's 10-K annual reports (2015-2022). Capable of retrieving specific financial data, extracting information from tables, performing calculations (YoY growth, ratios), and synthesizing comprehensive answers with citations.",
+      "tags": ["finance", "10-K", "SEC", "amazon", "analysis", "annual-reports"],
+      "examples": [
+        "What was Amazon's total net sales in 2022?",
+        "Calculate the year-over-year revenue growth from 2020 to 2021",
+        "What are the key risk factors mentioned in the 2022 annual report?",
+        "Compare Amazon's operating income between 2019 and 2020",
+        "What was the gross profit margin in 2021?",
+        "Summarize Amazon's business segments as described in the 10-K"
+      ]
+    },
+    {
+      "id": "document_preprocessing",
+      "name": "Document Preprocessing",
+      "description": "Parse and index PDF documents for the QA system. Supports chunking, embedding generation, and storage in ChromaDB.",
+      "tags": ["preprocessing", "indexing", "pdf", "documents"],
+      "examples": [
+        "Preprocess documents",
+        "Rebuild the document index",
+        "Index documents"
+      ]
+    },
+    {
+      "id": "document_search",
+      "name": "Document Search",
+      "description": "Semantic search across indexed financial documents without running the full agent pipeline.",
+      "tags": ["search", "retrieval", "semantic-search"],
+      "examples": [
+        "Search for information about AWS revenue",
+        "Find passages about fulfillment centers",
+        "Search for risk factors related to competition"
+      ]
+    }
+  ]
+}
